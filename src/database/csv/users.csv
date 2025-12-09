@@ -1,0 +1,5 @@
+name,email,password,role
+Admin User,admin@techhelpdesk.com,123456,ADMIN
+Carlos Pérez,carlos@techhelpdesk.com,123456,TECHNICIAN
+Ana Torres,ana@techhelpdesk.com,123456,CLIENT
+Luis Gómez,luis@techhelpdesk.com,123456,CLIENT

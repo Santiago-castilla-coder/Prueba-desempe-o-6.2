@@ -1,0 +1,96 @@
+------------------------------------------------------------
+-- 1. USERS
+-- Todos los usuarios del sistema.
+-- El campo "role" define si es ADMIN, TECHNICIAN o CLIENT.
+------------------------------------------------------------
+
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(120) NOT NULL,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+
+    role VARCHAR(20) NOT NULL,   -- 'ADMIN', 'TECHNICIAN', 'CLIENT'
+
+    created_at TIMESTAMP DEFAULT NOW(),
+    updated_at TIMESTAMP DEFAULT NOW()
+);
+
+
+------------------------------------------------------------
+-- 2. CLIENTS
+-- Información adicional para usuarios con rol CLIENT.
+------------------------------------------------------------
+
+CREATE TABLE clients (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(120) NOT NULL,
+    company VARCHAR(150),
+    contact_email VARCHAR(150) NOT NULL,
+
+    user_id INTEGER NOT NULL UNIQUE,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+
+------------------------------------------------------------
+-- 3. TECHNICIANS
+-- Información adicional para usuarios con rol TECHNICIAN.
+------------------------------------------------------------
+
+CREATE TABLE technicians (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(120) NOT NULL,
+    specialty VARCHAR(150),
+    availability BOOLEAN DEFAULT TRUE,
+
+    user_id INTEGER NOT NULL UNIQUE,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+
+------------------------------------------------------------
+-- 4. CATEGORIES
+-- Clasificaciones para los tickets.
+------------------------------------------------------------
+
+CREATE TABLE categories (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL UNIQUE,
+    description TEXT
+);
+
+
+------------------------------------------------------------
+-- 5. TICKETS
+-- Representa los tickets de soporte creados por los clientes.
+------------------------------------------------------------
+
+CREATE TABLE tickets (
+    id SERIAL PRIMARY KEY,
+
+    title VARCHAR(200) NOT NULL,
+    description TEXT NOT NULL,
+
+    -- Estados posibles
+    status VARCHAR(20) NOT NULL DEFAULT 'OPEN',  
+    -- 'OPEN', 'IN_PROGRESS', 'RESOLVED', 'CLOSED'
+
+    -- Prioridad
+    priority VARCHAR(20) NOT NULL DEFAULT 'LOW', 
+    -- 'LOW', 'MEDIUM', 'HIGH'
+
+    created_at TIMESTAMP DEFAULT NOW(),
+    updated_at TIMESTAMP DEFAULT NOW(),
+
+    -- Relaciones obligatorias
+    category_id INTEGER NOT NULL,
+    client_id INTEGER NOT NULL,
+
+    -- El técnico puede ser NULL al inicio
+    technician_id INTEGER,
+
+    FOREIGN KEY (category_id) REFERENCES categories(id),
+    FOREIGN KEY (client_id) REFERENCES clients(id),
+    FOREIGN KEY (technician_id) REFERENCES technicians(id)
+);
