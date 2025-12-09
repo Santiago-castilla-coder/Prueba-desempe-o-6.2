@@ -7,16 +7,22 @@ import { Client } from './clients/client.entity';
 import { Technician } from './technicians/technician.entity';
 import { Category } from './categories/category.entity';
 import { Ticket } from './tickets/ticket.entity';
+
 import { AuthModule } from './auth/auth.module';
+import { UsersModule } from './users/users.module';
+import { ClientsModule } from './clients/clients.module';
+import { TechniciansModule } from './technicians/technicians.module';
+import { CategoriesModule } from './categories/categories.module';
+import { TicketsModule } from './tickets/tickets.module';
 
 @Module({
   imports: [
-    // Load environment variables globally
+    // Global environment variables
     ConfigModule.forRoot({
       isGlobal: true,
     }),
 
-    // TypeORM config
+    // TypeORM database connection
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       inject: [ConfigService],
@@ -27,13 +33,19 @@ import { AuthModule } from './auth/auth.module';
         username: config.get<string>('DB_USER'),
         password: config.get<string>('DB_PASS'),
         database: config.get<string>('DB_NAME'),
-        schema: config.get<string>('DB_SCHEMA') || 'public', 
+        schema: config.get<string>('DB_SCHEMA') || 'public',
         entities: [User, Client, Technician, Category, Ticket],
-        synchronize: true, // Auto create tables
+        synchronize: true,
       }),
     }),
 
+    // APPLICATION MODULES — REQUIRED FOR JWT GUARD
     AuthModule,
+    UsersModule,
+    ClientsModule,
+    TechniciansModule,
+    CategoriesModule,
+    TicketsModule,
   ],
 })
 export class AppModule {}

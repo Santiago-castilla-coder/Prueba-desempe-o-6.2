@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
+import * as bcrypt from 'bcrypt';
 import { User } from './user.entity';
 
 @Injectable()
@@ -9,18 +10,26 @@ export class UsersService {
     @InjectRepository(User) private readonly repo: Repository<User>,
   ) {}
 
-  // Create a new user
+  private async hashPassword(password: string): Promise<string> {
+    const salt = await bcrypt.genSalt(10);
+    return bcrypt.hash(password, salt);
+  }
+
   async create(data: Partial<User>) {
     const user = this.repo.create(data);
+
+    // único lugar donde se hashea
+    if (user.password) {
+      user.password = await this.hashPassword(user.password);
+    }
+
     return this.repo.save(user);
   }
 
-  // Return all users
   async findAll() {
     return this.repo.find();
   }
 
-  // Find a single user by ID
   async findOne(id: number) {
     const user = await this.repo.findOne({ where: { id } });
     if (!user) {
@@ -29,19 +38,21 @@ export class UsersService {
     return user;
   }
 
-  // Find a user by email (used by auth)
   async findByEmail(email: string) {
     return this.repo.findOne({ where: { email } });
   }
 
-  // Update user fields
   async update(id: number, data: Partial<User>) {
     const user = await this.findOne(id);
+
+    if (data.password) {
+      data.password = await this.hashPassword(data.password);
+    }
+
     Object.assign(user, data);
     return this.repo.save(user);
   }
 
-  // Remove a user from DB
   async remove(id: number) {
     const user = await this.findOne(id);
     return this.repo.remove(user);

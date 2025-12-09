@@ -5,14 +5,18 @@ import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-  constructor(private readonly config: ConfigService) {
+  constructor(config: ConfigService) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
-      secretOrKey: config.get<string>('JWT_SECRET')!,  // CORREGIDO
+      secretOrKey: config.get<string>('JWT_SECRET')!,
     });
   }
 
   async validate(payload: any) {
-    return payload; // retorn userId, email, role
+    return {
+      id: payload.sub,      // mapped correctly
+      email: payload.email,
+      role: payload.role,   // 🔥 REQUIRED BY RolesGuard
+    };
   }
 }

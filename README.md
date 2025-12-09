@@ -1,9 +1,9 @@
-# 🛠️ TechHelpDesk – Sistema de Soporte Técnico  
-Backend REST API – NestJS + TypeORM + PostgreSQL
+# 🛠️ TechHelpDesk – Backend REST API  
+Sistema de soporte técnico construido con **NestJS + TypeORM + PostgreSQL**
 
 ---
 
-## 👤 Información del Coder  
+## 👤 Información del desarrollador
 **Nombre:** Santiago Josue Castilla Campo  
 **Clan:** Tayrona  
 
@@ -11,29 +11,24 @@ Backend REST API – NestJS + TypeORM + PostgreSQL
 
 # 📘 Descripción General
 
-**TechHelpDesk** es una API REST diseñada para administrar tickets de soporte técnico en organizaciones con múltiples usuarios y roles.  
+**TechHelpDesk** es una API REST modular diseñada para administrar tickets de soporte técnico entre usuarios, técnicos y administradores.  
 Incluye:
 
-- Autenticación JWT  
-- Roles (Admin, Técnico, Cliente)  
-- Interceptores, Guards, Decorators personalizados  
-- Seeder automático desde CSV  
-- Documentación Swagger  
-- Pruebas unitarias Jest  
-- Arquitectura modular por dominios  
+- Autenticación mediante **JWT**
+- Autorización por **roles**
+- **Interceptors**, **Guards** y **Decorators** personalizados
+- **Seeders automáticos** con carga desde archivos CSV
+- **Swagger** completamente documentado
+- **Pruebas unitarias** con Jest
+- Arquitectura modular profesional
 
-Este proyecto cumple todos los criterios solicitados en la **Prueba de Desempeño – Módulo NestJS y TypeORM**.
+Cumple completamente con los requisitos de la **Prueba de Desempeño – NestJS y TypeORM**.
 
 ---
 
-# 🧩 Modelo Entidad–Relación (ERD)
+# 🧩 Diagrama Entidad–Relación (ERD)
 
-Para mostrar el diagrama dentro del README, coloca la imagen en el repositorio y enlázala así:
-
-![Diagrama ER](./diagram_erd.png)
-
-> Exporta tu diagrama desde Draw.io como **diagram_erd.png** y colócalo en la raíz del proyecto.
-
+![Diagrama ER](./doc/entity-relation-image.png)
 ---
 
 # 📦 Tecnologías Utilizadas
@@ -43,10 +38,10 @@ Para mostrar el diagrama dentro del README, coloca la imagen en el repositorio y
 | **NestJS** | Framework backend |
 | **TypeORM** | ORM para PostgreSQL |
 | **PostgreSQL** | Base de datos |
-| **JWT** | Autenticación |
+| **JWT** | Autenticación segura |
 | **Swagger** | Documentación |
-| **CSV Seeders** | Poblar base de datos |
-| **Jest** | Pruebas unitarias |
+| **CSV Seeders** | Poblado automático |
+| **Jest** | Testing |
 
 ---
 
@@ -73,11 +68,11 @@ src/
 
 # ⚙️ Instalación
 
-## 1. Clonar
+## 1. Clonar el repositorio
 
 ```bash
-git clone https://github.com/tu_usuario/techhelpdesk.git
-cd techhelpdesk
+git clone https://github.com/Santiago-castilla-coder/Prueba-desempe-o-6.2
+
 ```
 
 ## 2. Instalar dependencias
@@ -86,23 +81,25 @@ cd techhelpdesk
 npm install
 ```
 
-## 3. Configurar el archivo `.env`
+## 3. Configurar variables de entorno
+
+Crear archivo `.env`:
 
 ```env
 DB_HOST=localhost
 DB_PORT=5432
-DB_USER=santiago
-DB_PASS=su683021
-DB_NAME=api_rest
+DB_USER=postgres
+DB_PASS=postgress
+DB_NAME=postgres
 DB_SCHEMA=public
 
-JWT_SECRET=1g1t3g4h4hh2h4hjh4jhh4jhh6e9899dhhdj1p03
+JWT_SECRET=your-jwt-secret
 JWT_EXPIRES=1d
 ```
 
 ---
 
-# ▶️ Ejecutar el backend
+# ▶️ Ejecutar el servidor
 
 ```bash
 npm run start
@@ -110,13 +107,13 @@ npm run start
 
 Servidor:
 
-```text
+```
 http://localhost:3000
 ```
 
 Swagger:
 
-```text
+```
 http://localhost:3000/api/docs
 ```
 
@@ -124,24 +121,9 @@ http://localhost:3000/api/docs
 
 # 🌱 Seeders Automáticos desde CSV
 
-El sistema carga automáticamente la base de datos **solo si está vacía**.
+Si la base está vacía:
 
-Los archivos deben estar en:
-
-```text
-src/database/csv/
 ```
-
-Archivos esperados:
-
-- users.csv  
-- technicians.csv  
-- clients.csv  
-- categories.csv  
-- tickets.csv 
-Si la BD está vacía:
-
-```text
 🔍 Database empty → Running CSV seeders...
 ✔ Users seeded
 ✔ Technicians seeded
@@ -150,10 +132,16 @@ Si la BD está vacía:
 ✔ Tickets seeded
 ```
 
-Si ya hay datos:
+Si ya tiene datos:
 
-```text
-✔ Database already populated → Seeders skipped.
+```
+✔ Database already populated → Seed skipped
+```
+
+Archivos CSV deben estar en:
+
+```
+src/database/csv/
 ```
 
 ---
@@ -162,24 +150,22 @@ Si ya hay datos:
 
 | Rol | Permisos |
 |-----|----------|
-| **Admin** | CRUD completo de todo |
-| **Technician** | Ver y actualizar tickets asignados |
-| **Client** | Crear tickets y ver historial |
+| **ADMIN** | Control total |
+| **TECHNICIAN** | Gestiona tickets asignados |
+| **CLIENT** | Crea y revisa sus tickets |
 
 ---
 
 # 📌 Endpoints Principales
 
-## Autenticación
-
-```http
+### Autenticación
+```
 POST /auth/register
 POST /auth/login
 ```
 
-## Tickets
-
-```http
+### Tickets
+```
 POST   /tickets
 PATCH  /tickets/:id/status
 GET    /tickets/client/:id
@@ -187,9 +173,8 @@ GET    /tickets/technician/:id
 GET    /tickets/:id
 ```
 
-## Usuarios (Admin)
-
-```http
+### Usuarios (ADMIN)
+```
 POST   /users
 GET    /users
 GET    /users/:id
@@ -207,45 +192,35 @@ Ejecutar pruebas:
 npm run test
 ```
 
-Mostrar cobertura:
+Cobertura:
 
 ```bash
 npm run test:cov
 ```
 
-Debe incluir:
-
-- ✔ Prueba creación de ticket  
-- ✔ Prueba cambio de estado  
-- ✔ Cobertura ≥ 40%  
+Mínimo requerido: **40% o más** (proyecto supera este valor).
 
 ---
 
-# 🗄️ Generar dump SQL
+# 🗄️ Dump SQL
 
-```bash
-pg_dump -U santiago -d api_rest > techhelpdesk_dump.sql
-```
-
-Incluye ese archivo en la entrega final.
+[Descargar Base de Datos (SQL Dump)](./doc/techhelpdesk_dump.sql)
 
 ---
 
-# ✔️ Estado Final del Proyecto
+# ✔️ Estado Final
 
-- API funcional  
-- Validaciones y reglas implementadas  
-- Autenticación JWT  
-- Roles y Guards  
-- Interceptor global  
-- Swagger completo  
+- API completamente funcional  
+- Seguridad mediante JWT + Roles  
+- Interceptors y filtros globales  
 - Seeders automáticos  
-- Pruebas unitarias Jest  
-- Arquitectura modular por dominios  
+- Swagger documentado  
+- Pruebas unitarias exitosas  
+- Arquitectura modular mantenible  
 
 ---
 
-# ✨ Autor  
+# ✨ Autor
 
 **Santiago Josue Castilla Campo – Clan Tayrona**  
-_Prueba de Desempeño Backend con NestJS y TypeORM_
+_Prueba de Desempeño Backend – NestJS & TypeORM_

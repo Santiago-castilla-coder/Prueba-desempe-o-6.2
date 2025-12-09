@@ -1,5 +1,6 @@
 import { DataSource } from 'typeorm';
 import { loadCSV } from './csv-loader';
+import * as bcrypt from 'bcrypt';
 
 import { User } from '../../users/user.entity';
 import { Technician } from '../../technicians/technician.entity';
@@ -18,8 +19,16 @@ export async function runSeeders(dataSource: DataSource) {
 
   // ---- USERS ----
   const users = await loadCSV('users.csv');
+
+  // ENCRYPT PASSWORD FOR EACH USER
+  for (const user of users) {
+    if (user.password) {
+      user.password = await bcrypt.hash(user.password, 10);
+    }
+  }
+
   await userRepo.save(users);
-  console.log("✔ Users seeded");
+  console.log("✔ Users seeded with encrypted passwords");
 
   // ---- TECHNICIANS ----
   const technicians = await loadCSV('technicians.csv');

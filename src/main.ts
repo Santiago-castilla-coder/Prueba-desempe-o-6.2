@@ -14,27 +14,52 @@ import { HttpExceptionFilter } from './common/interceptors/filters/http-exceptio
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  // Global Pipes
-  app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true }));
+  // ---------------------------------------------------
+  // GLOBAL PIPES
+  // ---------------------------------------------------
+  app.useGlobalPipes(
+    new ValidationPipe({
+      whitelist: true,
+      forbidNonWhitelisted: true,
+    }),
+  );
 
-  // Global Interceptors
+  // ---------------------------------------------------
+  // GLOBAL INTERCEPTORS
+  // ---------------------------------------------------
   app.useGlobalInterceptors(new TransformInterceptor());
 
-  // Global Filters
+  // ---------------------------------------------------
+  // GLOBAL FILTERS
+  // ---------------------------------------------------
   app.useGlobalFilters(new HttpExceptionFilter());
 
-  // Swagger config
+  // ---------------------------------------------------
+  // SWAGGER CONFIG (CORRECTO Y COMPLETO)
+  // ---------------------------------------------------
   const config = new DocumentBuilder()
     .setTitle('TechHelpDesk API')
     .setDescription('API documentation for the Help Desk system')
     .setVersion('1.0')
-    .addBearerAuth()
+    .addBearerAuth({
+      description: 'Enter JWT token in format: Bearer <token>',
+      name: 'Authorization',
+      type: 'http',
+      in: 'header',
+      scheme: 'bearer',
+      bearerFormat: 'JWT',
+    })
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('api/docs', app, document);
 
-  // SEEDERS AUTOMÁTICOS
+  SwaggerModule.setup('api/docs', app, document, {
+    swaggerOptions: { persistAuthorization: true },
+  });
+
+  // ---------------------------------------------------
+  // AUTOMATIC SEEDERS
+  // ---------------------------------------------------
   const dataSource = app.get(DataSource);
   const userCount = await dataSource.getRepository(User).count();
 
@@ -45,7 +70,11 @@ async function bootstrap() {
     console.log('✔ Database already populated → Seed skipped');
   }
 
+  // ---------------------------------------------------
+  // START SERVER
+  // ---------------------------------------------------
   await app.listen(3000);
+
   console.log('🚀 Server running on http://localhost:3000');
   console.log('📄 Swagger docs available at http://localhost:3000/api/docs');
 }
