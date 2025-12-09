@@ -1,91 +1,101 @@
-# 🛠️ TechHelpDesk – Backend REST API  
-Sistema de soporte técnico construido con **NestJS + TypeORM + PostgreSQL**
+# 🛠️ TechHelpDesk – REST API Backend
+Technical support system built with **NestJS + TypeORM + PostgreSQL**
 
 ---
 
-## 👤 Información del desarrollador
-**Nombre:** Santiago Josue Castilla Campo  
-**Clan:** Tayrona  
+## 👤 Developer Information
+**Name:** Santiago Josue Castilla Campo
+**Clan:** Tayrona
 
 ---
 
-# 📘 Descripción General
+# 📘 General Description
 
-**TechHelpDesk** es una API REST modular diseñada para administrar tickets de soporte técnico entre usuarios, técnicos y administradores.  
-Incluye:
+**TechHelpDesk** is a modular REST API designed to manage technical support tickets between users, technicians, and administrators.
 
-- Autenticación mediante **JWT**
-- Autorización por **roles**
-- **Interceptors**, **Guards** y **Decorators** personalizados
-- **Seeders automáticos** con carga desde archivos CSV
-- **Swagger** completamente documentado
-- **Pruebas unitarias** con Jest
-- Arquitectura modular profesional
+It includes:
 
-Cumple completamente con los requisitos de la **Prueba de Desempeño – NestJS y TypeORM**.
+- Authentication via **JWT**
+- Authorization by **roles**
+- Custom **Interceptors**, **Guards**, and **Decorators**
+- Automatic **Seeders** with CSV file loading
+- Fully documented **Swagger**
+- **Unit tests** with Jest
+- Professional modular architecture
 
----
-
-# 🧩 Diagrama Entidad–Relación (ERD)
-
-![Diagrama ER](./doc/entity-relation-image.png)
----
-
-# 📦 Tecnologías Utilizadas
-
-| Tecnología | Propósito |
-|-----------|-----------|
-| **NestJS** | Framework backend |
-| **TypeORM** | ORM para PostgreSQL |
-| **PostgreSQL** | Base de datos |
-| **JWT** | Autenticación segura |
-| **Swagger** | Documentación |
-| **CSV Seeders** | Poblado automático |
-| **Jest** | Testing |
+It fully meets the requirements of the **Performance Test – NestJS and TypeORM**.
 
 ---
 
-# 📁 Arquitectura del Proyecto
+# 🧩 Entity-Relationship Diagram (ERD)
+
+![ER Diagram](./doc/entity-relation-image.png)
+---
+
+# 📦 Technologies Used
+
+| Technology | Purpose |
+
+-----------|-----------|
+
+**NestJS** | Backend Framework |
+
+**TypeORM** | ORM for PostgreSQL |
+
+**PostgreSQL** | Database |
+
+**JWT** | Secure Authentication |
+
+**Swagger** | Documentation |
+
+**CSV Seeders** | Automatic Population |
+
+**Jest** | Testing |
+
+
+---
+
+# 📁 Project Architecture
 
 ```bash
-src/
- ├── auth/
- ├── categories/
- ├── clients/
- ├── technicians/
- ├── tickets/
- ├── users/
- ├── common/
- │     ├── guards/
- │     ├── decorators/
- │     └── interceptors/
- └── database/
-        ├── csv/
-        └── seeders/
+src/ 
+├── auth/ 
+├── categories/ 
+├── clients/ 
+├── technicians/ 
+├── tickets/ 
+├── users/ 
+├── common/ 
+│ ├── guards/ 
+│ ├── decorators/ 
+│ └── interceptors/ 
+└── database/ 
+├── csv/ 
+└── seeders/
 ```
 
 ---
 
-# ⚙️ Instalación
+# ⚙️ Installation
 
-## 1. Clonar el repositorio
+## 1. Clone the repository
 
 ```bash
 git clone https://github.com/Santiago-castilla-coder/Prueba-desempe-o-6.2
 
 ```
 
-## 2. Instalar dependencias
+## 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-## 3. Configurar variables de entorno
+## 3. Configure environment variables
 
-Crear archivo `.env`:
+Create `.env` file:
 
-```env
+```send
 DB_HOST=localhost
 DB_PORT=5432
 DB_USER=postgres
@@ -99,13 +109,13 @@ JWT_EXPIRES=1d
 
 ---
 
-# ▶️ Ejecutar el servidor
+# ▶️ Run the server
 
 ```bash
 npm run start
 ```
 
-Servidor:
+Server:
 
 ```
 http://localhost:3000
@@ -119,9 +129,9 @@ http://localhost:3000/api/docs
 
 ---
 
-# 🌱 Seeders Automáticos desde CSV
+# 🌱 Automatic Seeders from CSV
 
-Si la base está vacía:
+If the base is empty:
 
 ```
 🔍 Database empty → Running CSV seeders...
@@ -132,13 +142,13 @@ Si la base está vacía:
 ✔ Tickets seeded
 ```
 
-Si ya tiene datos:
+If you already have data:
 
 ```
-✔ Database already populated → Seed skipped
+✔ Database populated already → Seed skipped
 ```
 
-Archivos CSV deben estar en:
+CSV files must be in:
 
 ```
 src/database/csv/
@@ -146,19 +156,23 @@ src/database/csv/
 
 ---
 
-# 🔐 Roles del Sistema
+# 🔐 System Roles
 
-| Rol | Permisos |
-|-----|----------|
-| **ADMIN** | Control total |
-| **TECHNICIAN** | Gestiona tickets asignados |
-| **CLIENT** | Crea y revisa sus tickets |
+| Role | Permissions |
+
+-----|----------|
+
+**ADMIN** | Full control |
+
+| **TECHNICIAN** | Manages assigned tickets |
+
+| **CLIENT** | Creates and reviews their tickets |
 
 ---
 
-# 📌 Endpoints Principales
+# 📌 Main Endpoints
 
-### Autenticación
+### Authentication
 ```
 POST /auth/register
 POST /auth/login
@@ -166,61 +180,61 @@ POST /auth/login
 
 ### Tickets
 ```
-POST   /tickets
-PATCH  /tickets/:id/status
-GET    /tickets/client/:id
-GET    /tickets/technician/:id
-GET    /tickets/:id
+POST /tickets
+PATCH /tickets/:id/status
+GET /tickets/client/:id
+GET /tickets/technician/:id
+GET /tickets/:id
 ```
 
-### Usuarios (ADMIN)
+### Users (ADMIN)
 ```
-POST   /users
-GET    /users
-GET    /users/:id
-PATCH  /users/:id
+POST /users
+GET /users
+GET /users/:id
+PATCH /users/:id
 DELETE /users/:id
 ```
 
 ---
 
-# 🧪 Pruebas Unitarias (Jest)
+# 🧪 Unit Tests (Jest)
 
-Ejecutar pruebas:
+Run tests:
 
 ```bash
 npm run test
 ```
 
-Cobertura:
+Coverage:
 
 ```bash
 npm run test:cov
 ```
 
-Mínimo requerido: **40% o más** (proyecto supera este valor).
+Minimum required: **40% or more** (project exceeds this value).
 
 ---
 
-# 🗄️ Dump SQL
+# 🗄️ SQL Dump
 
-[Descargar Base de Datos (SQL Dump)](./doc/techhelpdesk_dump.sql)
-
----
-
-# ✔️ Estado Final
-
-- API completamente funcional  
-- Seguridad mediante JWT + Roles  
-- Interceptors y filtros globales  
-- Seeders automáticos  
-- Swagger documentado  
-- Pruebas unitarias exitosas  
-- Arquitectura modular mantenible  
+[Download Database (SQL Dump)](./doc/techhelpdesk_dump.sql)
 
 ---
 
-# ✨ Autor
+# ✔️ Final State
 
-**Santiago Josue Castilla Campo – Clan Tayrona**  
-_Prueba de Desempeño Backend – NestJS & TypeORM_
+- Fully functional API
+- Security using JWT + Roles
+- Global interceptors and filters
+- Automatic seeders
+- Documented Swagger
+- Successful unit tests
+- Maintainable modular architecture
+
+---
+
+# ✨ Author
+
+**Santiago Josue Castilla Campo – Clan Tayrona**
+_Backend Performance Test – NestJS & TypeORM_
